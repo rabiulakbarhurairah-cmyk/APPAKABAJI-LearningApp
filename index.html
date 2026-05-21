@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>APPAKABAJI Learning App</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        emerald: { 50:'#ecfdf5',100:'#d1fae5',200:'#a7f3d0',300:'#6ee7b7',400:'#34d399',500:'#10b981',600:'#059669',700:'#047857',800:'#065f46',900:'#064e3b' },
+                        gold: { 50:'#fffbeb',100:'#fef3c7',200:'#fde68a',300:'#fcd34d',400:'#fbbf24',500:'#f59e0b',600:'#d97706',700:'#b45309' }
+                    }
+                }
+            }
+        }
+    </script>
+      <style>
+        * { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .font-display { font-family: 'Playfair Display', serif; }
+        .islamic-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0L60 30L30 60L0 30Z' fill='none' stroke='%23059669' stroke-width='0.5' opacity='0.08'/%3E%3Cpath d='M30 10L50 30L30 50L10 30Z' fill='none' stroke='%23d97706' stroke-width='0.3' opacity='0.06'/%3E%3C/svg%3E");
+        }
+        .card-hover { transition: all 0.3s cubic-bezier(0.4,0,0.2,1); }
+        .card-hover:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(5,150,105,0.15); }
+        .gradient-border { background: linear-gradient(135deg, #059669, #d97706); padding: 2px; border-radius: 16px; }
+        .gradient-border > div { background: white; border-radius: 14px; }
+        @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+        .float-anim { animation: float 3s ease-in-out infinite; }
+        @keyframes shimmer { 0%{background-position:-200% 0} 100%{background-position:200% 0} }
+        .shimmer { background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent); background-size: 200% 100%; animation: shimmer 2s infinite; }
+        .progress-glow { box-shadow: 0 0 12px rgba(5,150,105,0.4); }
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-thumb { background: #059669; border-radius: 4px; }
+    </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full bg-white">
+  <div id="app" class="h-full overflow-auto islamic-pattern"><!-- Login/Splash Screen -->
+   <div id="splash-screen" class="h-full flex flex-col items-center justify-center p-6 relative">
+    <div class="absolute inset-0 bg-gradient-to-b from-emerald-900/5 via-transparent to-gold-400/5"></div>
+    <div class="relative z-10 text-center max-w-sm mx-auto"><!-- Logo -->
+     <div class="mb-6 float-anim">
+      <div class="w-28 h-28 mx-auto rounded-full bg-white flex items-center justify-center shadow-2xl ring-4 ring-gold-300/30"><img src="https://i.ibb.co.com/bjM6zPcD/Logo-Full-4.png" alt="Logo MAN 3 Kota Makassar" class="w-24 h-24 rounded-full object-cover" loading="lazy" onerror="this.style.display='none'; this.parentElement.innerHTML='<svg viewBox=\'0 0 80 80\' class=\'w-20 h-20\'><circle cx=\'40\' cy=\'40\' r=\'35\' fill=\'%23fbbf24\'/><text x=\'40\' y=\'48\' text-anchor=\'middle\' font-size=\'14\' font-weight=\'bold\' fill=\'%23065f46\'>MAN 3</text></svg>';">
+      </div>
+     </div>
+     <h1 id="splash-title" class="font-display text-3xl font-bold text-emerald-800 mb-2">APPAKABAJI</h1>
+     <p class="text-lg font-semibold text-gold-600 mb-3">Learning App</p>
+     <p class="text-sm text-emerald-700/80 leading-relaxed mb-8 px-4">Aplikasi Pembelajaran Al-Qur'an Hadis Berbasis Konstruksi Pengetahuan dan Berpikir Kritis (21CLD)</p><!-- Decorative line -->
+     <div class="flex items-center justify-center gap-3 mb-8">
+      <div class="h-px w-12 bg-gradient-to-r from-transparent to-gold-400"></div>
+      <svg class="w-5 h-5 text-gold-500" viewbox="0 0 24 24" fill="currentColor">
+       <path d="M12 2l2.4 7.4h7.6l-6 4.6 2.3 7-6.3-4.6-6.3 4.6 2.3-7-6-4.6h7.6z" />
+      </svg>
+      <div class="h-px w-12 bg-gradient-to-l from-transparent to-gold-400"></div>
+     </div><button onclick="showDashboard()" class="w-full py-4 bg-gradient-to-r from-emerald-600 to-emerald-700 text-white font-semibold rounded-2xl shadow-lg hover:shadow-emerald-500/30 hover:scale-[1.02] transition-all duration-300 text-lg"> Mulai Belajar <span class="ml-2">→</span> </button>
+     <p class="mt-4 text-xs text-emerald-600/60">MAN 3 Kota Makassar</p>
+    </div>
+   </div><!-- Dashboard -->
+   <div id="dashboard" class="hidden min-h-full pb-24"><!-- Top Bar -->
+    <div class="sticky top-0 z-50 bg-white/90 backdrop-blur-lg border-b border-emerald-100 px-4 py-3">
+     <div class="flex items-center justify-between max-w-lg mx-auto">
+      <div class="flex items-center gap-3">
+       <div class="w-10 h-10 rounded-full bg-gradient-to-br from-emerald-500 to-emerald-700 flex items-center justify-center text-white font-bold text-sm shadow-md">
+        A
+       </div>
+       <div>
+        <p id="greeting" class="text-xs text-emerald-600 font-medium">Assalamu'alaikum, Selamat Belajar</p>
+        <p class="text-[10px] text-gray-400">Siswa • Kelas XI</p>
+       </div>
+       </div><button class="w-9 h-9 rounded-full bg-emerald-50 flex items-center justify-center"><i data-lucide="bell" class="w-4 h-4 text-emerald-700"></i></button>
+     </div>
+    </div><!-- Progress Bar -->
+    <div class="px-4 pt-4 max-w-lg mx-auto">
+     <div class="bg-gradient-to-r from-emerald-50 to-gold-50 rounded-2xl p-4 border border-emerald-100">
+      <div class="flex items-center justify-between mb-2"><span class="text-xs font-semibold text-emerald-800">Level Berpikir Kritis</span> <span class="text-xs font-bold text-gold-600 bg-gold-100 px-2 py-0.5 rounded-full">🏆 Analyst</span>
+      </div>
+      <div class="h-2.5 bg-emerald-100 rounded-full overflow-hidden">
+       <div class="h-full w-3/5 bg-gradient-to-r from-emerald-500 to-gold-400 rounded-full progress-glow transition-all duration-1000"></div>
+      </div>
+      <p class="text-[10px] text-emerald-600 mt-1.5">60% menuju level Creator</p>
+     </div>
+    </div><!-- Section: Hakikat Penciptaan -->
+    <div class="px-4 pt-6 max-w-lg mx-auto">
+     <h2 id="section-title" class="font-display text-xl font-bold text-emerald-900 mb-3">Hakikat Penciptaan Manusia</h2><!-- Illustration -->
+     <div class="rounded-2xl bg-gradient-to-br from-emerald-600 via-emerald-700 to-emerald-900 p-6 mb-6 relative overflow-hidden">
+      <div class="absolute inset-0 opacity-10">
+       <svg class="w-full h-full" viewbox="0 0 200 120">
+        <circle cx="160" cy="30" r="40" fill="white" opacity="0.1" /><rect x="20" y="60" width="60" height="40" rx="8" fill="white" opacity="0.08" />
+       </svg>
+      </div>
+      <div class="relative flex items-center gap-4">
+       <div class="flex-shrink-0">
+        <svg class="w-20 h-20" viewbox="0 0 80 80"><rect x="15" y="20" width="35" height="45" rx="4" fill="#fbbf24" opacity="0.9" /> <rect x="18" y="24" width="29" height="20" rx="2" fill="#065f46" /> <circle cx="55" cy="35" r="12" fill="#a7f3d0" /> <rect x="49" y="30" width="12" height="8" rx="1" fill="#065f46" /> <circle cx="32" cy="15" r="8" fill="#fde68a" /> <rect x="28" y="23" width="8" height="4" rx="2" fill="#10b981" />
+        </svg>
+       </div>
+       <div>
+        <p class="text-white font-semibold text-sm mb-1">Pembelajaran Digital Abad 21</p>
+        <p class="text-emerald-200 text-xs leading-relaxed">Eksplorasi ayat-ayat penciptaan manusia dengan pendekatan berpikir kritis</p>
+       </div>
+      </div>
+     </div>
+    </div><!-- Search -->
+    <div class="px-4 max-w-lg mx-auto mb-6">
+     <div class="relative"><i data-lucide="search" class="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-emerald-400"></i> <input type="text" id="search-input" placeholder="Cari ayat Al-Qur'an..." class="w-full pl-11 pr-4 py-3.5 rounded-2xl bg-emerald-50 border border-emerald-100 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-400 focus:border-transparent transition-all" oninput="filterCards()">
+     </div>
+    </div><!-- Eksplor Section -->
+    <div class="px-4 max-w-lg mx-auto">
+     <div class="flex items-center justify-between mb-4">
+      <h3 class="font-display text-lg font-bold text-emerald-900">Eksplor Ayat &amp; Hadis</h3><span class="text-xs text-gold-600 font-medium">5 Materi</span>
+     </div>
+     <div id="cards-grid" class="grid grid-cols-2 gap-3">
+        <!-- Card 1 -->
+        <a href="https://rabiulakbarhurairah-cmyk.github.io/univalmukminun/" 
+     class="block">
+    <div class="ayat-card card-hover rounded-2xl bg-white border border-emerald-100 p-4 shadow-sm h-full"
+         data-name="al-mu'minun 23 12 14">
+
+      <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center mb-3 shadow-md">
+        <i data-lucide="book-open" class="w-5 h-5 text-white"></i>
+      </div>
+
+      <p class="text-xs font-bold text-emerald-800 leading-tight mb-1">
+        QS al-Mu'minūn [23]
+      </p>
+
+      <p class="text-[10px] text-emerald-600">
+        Ayat 12-14
+      </p>
+
+      <div class="mt-3 h-1 bg-emerald-100 rounded-full">
+        <div class="h-full w-4/5 bg-emerald-500 rounded-full"></div>
+      </div>
+
+    </div>
+  </a>
+
+  <!-- Card 2 -->
+  <a href="https://rabiulakbarhurairah-cmyk.github.io/univalnahl/" 
+     class="block">
+    <div class="ayat-card card-hover rounded-2xl bg-white border border-emerald-100 p-4 shadow-sm h-full"
+         data-name="al-nahl 16 78">
+
+      <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center mb-3 shadow-md">
+        <i data-lucide="eye" class="w-5 h-5 text-white"></i>
+      </div>
+
+      <p class="text-xs font-bold text-emerald-800 leading-tight mb-1">
+        QS al-Naḥl [16]
+      </p>
+
+      <p class="text-[10px] text-emerald-600">
+        Ayat 78
+      </p>
+
+      <div class="mt-3 h-1 bg-emerald-100 rounded-full">
+        <div class="h-full w-3/5 bg-gold-500 rounded-full"></div>
+      </div>
+
+    </div>
+  </a>
+
+  <!-- Card 3 -->
+  <a href="https://rabiulakbarhurairah-cmyk.github.io/univalbaqarah/" 
+     class="block">
+    <div class="ayat-card card-hover rounded-2xl bg-white border border-emerald-100 p-4 shadow-sm h-full"
+         data-name="al-baqarah 2 30 32">
+
+      <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center mb-3 shadow-md">
+        <i data-lucide="users" class="w-5 h-5 text-white"></i>
+      </div>
+
+      <p class="text-xs font-bold text-emerald-800 leading-tight mb-1">
+        QS al-Baqarah [2]
+      </p>
+
+      <p class="text-[10px] text-emerald-600">
+        Ayat 30-32
+      </p>
+
+      <div class="mt-3 h-1 bg-emerald-100 rounded-full">
+        <div class="h-full w-2/5 bg-teal-500 rounded-full"></div>
+      </div>
+
+    </div>
+  </a>
+
+  <!-- Card 4 -->
+  <a href="https://rabiulakbarhurairah-cmyk.github.io/eksplorazzaryt/" 
+     class="block">
+    <div class="ayat-card card-hover rounded-2xl bg-white border border-emerald-100 p-4 shadow-sm h-full"
+         data-name="az-zariyat 51 56">
+
+      <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-gold-500 to-amber-600 flex items-center justify-center mb-3 shadow-md">
+        <i data-lucide="target" class="w-5 h-5 text-white"></i>
+      </div>
+
+      <p class="text-xs font-bold text-emerald-800 leading-tight mb-1">
+        QS az-Zariyat [51]
+      </p>
+
+      <p class="text-[10px] text-emerald-600">
+        Ayat 56
+      </p>
+
+      <div class="mt-3 h-1 bg-emerald-100 rounded-full">
+        <div class="h-full w-1/5 bg-amber-500 rounded-full"></div>
+      </div>
+
+    </div>
+  </a>
+
+  <!-- Card 5 -->
+  <a href="https://rabiulakbarhurairah-cmyk.github.io/eksplorhadisnutfah/" 
+     class="block col-span-2">
+
+    <div class="ayat-card card-hover rounded-2xl bg-white border border-gold-200 p-4 shadow-sm"
+         data-name="hadis nabawi bukhari">
+
+      <div class="flex items-center gap-4">
+
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-emerald-700 to-emerald-900 flex items-center justify-center shadow-md flex-shrink-0">
+          <i data-lucide="scroll-text" class="w-5 h-5 text-gold-300"></i>
+        </div>
+
+        <div>
+          <p class="text-xs font-bold text-emerald-800 mb-0.5">
+            Hadis Nabawi
+          </p>
+
+          <p class="text-[10px] text-emerald-600">
+            Riwayat al-Bukhari
+          </p>
+        </div>
+
+        <div class="ml-auto h-1 w-16 bg-emerald-100 rounded-full">
+          <div class="h-full w-1/4 bg-emerald-700 rounded-full"></div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </a>
+
+</div>
+    </div><!-- Bottom Nav -->
+    <div class="fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-lg border-t border-emerald-100 py-2 px-6 z-50">
+     <div class="flex items-center justify-around max-w-lg mx-auto"><button class="flex flex-col items-center gap-0.5 text-emerald-700"><i data-lucide="home" class="w-5 h-5"></i><span class="text-[9px] font-semibold">Home</span></button> <button class="flex flex-col items-center gap-0.5 text-gray-400"><i data-lucide="book-open" class="w-5 h-5"></i><span class="text-[9px]">Materi</span></button> <button class="flex flex-col items-center gap-0.5 text-gray-400"><i data-lucide="brain" class="w-5 h-5"></i><span class="text-[9px]">Kritis</span></button> <button class="flex flex-col items-center gap-0.5 text-gray-400"><i data-lucide="user" class="w-5 h-5"></i><span class="text-[9px]">Profil</span></button>
+     </div>
+    </div>
+   </div>
+  </div>
+  <script>
+    const defaultConfig = {
+        app_title: 'APPAKABAJI',
+        greeting_text: "Assalamu'alaikum, Selamat Belajar",
+        section_title: 'Hakikat Penciptaan Manusia',
+        background_color: '#ffffff',
+        surface_color: '#ecfdf5',
+        text_color: '#064e3b',
+        primary_action_color: '#059669',
+        secondary_action_color: '#d97706',
+        font_family: 'Plus Jakarta Sans',
+        font_size: 14
+    };
+
+    window.elementSdk.init({
+        defaultConfig,
+        onConfigChange: async (config) => {
+            const t = (k) => config[k] || defaultConfig[k];
+            document.getElementById('splash-title').textContent = t('app_title');
+            document.getElementById('greeting').textContent = t('greeting_text');
+            document.getElementById('section-title').textContent = t('section_title');
+            document.body.style.fontFamily = `${t('font_family')}, Plus Jakarta Sans, sans-serif`;
+            const base = t('font_size');
+            document.querySelectorAll('.font-display').forEach(el => el.style.fontSize = `${base * 1.4}px`);
+            document.getElementById('app').style.backgroundColor = t('background_color');
+            document.querySelectorAll('.ayat-card').forEach(c => c.style.backgroundColor = t('surface_color'));
+        },
+        mapToCapabilities: (config) => ({
+            recolorables: [
+                { get: () => config.background_color || defaultConfig.background_color, set: (v) => { config.background_color = v; window.elementSdk.setConfig({ background_color: v }); } },
+                { get: () => config.surface_color || defaultConfig.surface_color, set: (v) => { config.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); } },
+                { get: () => config.text_color || defaultConfig.text_color, set: (v) => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); } },
+                { get: () => config.primary_action_color || defaultConfig.primary_action_color, set: (v) => { config.primary_action_color = v; window.elementSdk.setConfig({ primary_action_color: v }); } },
+                { get: () => config.secondary_action_color || defaultConfig.secondary_action_color, set: (v) => { config.secondary_action_color = v; window.elementSdk.setConfig({ secondary_action_color: v }); } }
+            ],
+            borderables: [],
+            fontEditable: { get: () => config.font_family || defaultConfig.font_family, set: (v) => { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); } },
+            fontSizeable: { get: () => config.font_size || defaultConfig.font_size, set: (v) => { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); } }
+        }),
+        mapToEditPanelValues: (config) => new Map([
+            ['app_title', config.app_title || defaultConfig.app_title],
+            ['greeting_text', config.greeting_text || defaultConfig.greeting_text],
+            ['section_title', config.section_title || defaultConfig.section_title]
+        ])
+    });
+
+    function showDashboard() {
+        document.getElementById('splash-screen').classList.add('hidden');
+        document.getElementById('dashboard').classList.remove('hidden');
+        lucide.createIcons();
+    }
+
+    function filterCards() {
+        const q = document.getElementById('search-input').value.toLowerCase();
+        document.querySelectorAll('.ayat-card').forEach(card => {
+            card.style.display = card.dataset.name.includes(q) ? '' : 'none';
+        });
+    }
+
+    lucide.createIcons();
+</script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9fb592abb76440f6',t:'MTc3ODcxNjMwNS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
